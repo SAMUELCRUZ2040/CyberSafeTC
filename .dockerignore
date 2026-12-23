@@ -1,5 +1,18 @@
+# Se generan dentro de la imagen
 node_modules
 .next
+
+# Git y secretos
 .git
 .env*
+*.pem
+
+# Logs
 *.log
+
+# Archivos que la app no usa: si cambian, no deben obligar a recompilar
+Dockerfile
+.dockerignore
+docker-compose.yml
+.github
+*.md

@@ -1,23 +1,45 @@
-# Imagen base: Node 24 sobre Debian, versión liviana
-FROM node:24-slim
-
-# Carpeta de trabajo dentro del contenedor
+# ---------- Etapa 1: instalar dependencias ----------
+FROM node:24-slim AS deps
 WORKDIR /app
-
-# Primero solo package.json y package-lock.json, para aprovechar la caché
 COPY package*.json ./
-
-# Instala las dependencias exactas del package-lock.json
+# Todas las dependencias, también las de desarrollo: se necesitan para compilar
 RUN npm ci
 
-# Copia el resto del código, menos lo que diga .dockerignore
+# ---------- Etapa 2: compilar ----------
+FROM node:24-slim AS builder
+WORKDIR /app
+# Trae las dependencias de la etapa anterior
+COPY --from=deps /app/node_modules ./node_modules
+# Copia el código, menos lo que diga .dockerignore
 COPY . .
-
-# Compila Next.js para producción
+# No mandar estadísticas anónimas a Next.js durante el build
+ENV NEXT_TELEMETRY_DISABLED=1
+# Con output: "standalone", esto genera .next/standalone
 RUN npm run build
 
-# La app escucha en el puerto 3000
+# ---------- Etapa 3: imagen final (la única que llega al servidor) ----------
+FROM node:24-slim AS runner
+WORKDIR /app
+
+ENV NODE_ENV=production
+ENV PORT=3000
+# Escuchar en todas las direcciones del contenedor
+ENV HOSTNAME=0.0.0.0
+
+# .next con dueño "node", para que la app pueda guardar ahí la caché de imágenes
+RUN mkdir .next && chown node:node .next
+
+# Imágenes, videos e íconos
+COPY --from=builder --chown=node:node /app/public ./public
+# El server.js mínimo con sus dependencias
+COPY --from=builder --chown=node:node /app/.next/standalone ./
+# El CSS y el JavaScript que descarga el navegador
+COPY --from=builder --chown=node:node /app/.next/static ./.next/static
+
+# Correr como el usuario "node", no como root
+USER node
+
 EXPOSE 3000
 
-# Comando que corre cuando arranca el contenedor
-CMD ["npm", "start"]
+# Ya no es "npm start": se arranca el server.js mínimo
+CMD ["node", "server.js"]
