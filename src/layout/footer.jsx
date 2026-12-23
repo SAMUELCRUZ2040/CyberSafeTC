@@ -55,7 +55,7 @@ export default function Footer() {
         {/* Big text */}
         <div className="w-full flex justify-center items-center overflow-hidden">
           <p className="mt-8 md:mt-12 pb-8 bg-gradient-to-b from-neutral-600 to-transparent bg-clip-text text-center text-[clamp(3rem,18vw,13rem)] font-bold text-transparent leading-none tracking-tighter select-none">
-            LET'S START
+            LET&apos;S START
           </p>
         </div>
       </div>

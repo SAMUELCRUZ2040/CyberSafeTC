@@ -79,7 +79,7 @@ export const ConfiTimeline = ({ data }) => {
             <div className="relative pl-16 md:pl-4 w-full group">
               <div className="flex flex-col mb-12">
                 <div className="flex items-baseline gap-4 mb-2">
-                  <span className="text-primaryColor font-mono text-xs font-bold tracking-[0.2em]">0{index + 1} //</span>
+                  <span className="text-primaryColor font-mono text-xs font-bold tracking-[0.2em]">0{index + 1} {"//"}</span>
                   <h4 className="text-4xl md:text-5xl font-black italic text-white uppercase tracking-tighter leading-none">
                     {item.title}
                   </h4>

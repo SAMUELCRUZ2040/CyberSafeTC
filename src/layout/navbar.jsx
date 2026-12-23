@@ -111,7 +111,7 @@ export default function Navbar() {
             onClick={() => setIsContactOpen(true)} 
             className={`${types.pHero} text-white border border-white/10 bg-white/5 hover:bg-white/10 rounded-tr-2xl rounded-bl-2xl px-10 py-2.5 hover:scale-[1.05] transition-all duration-300 shadow-lg`}
           >
-            Let's start?
+            Let&apos;s start?
           </button>
         </div>
         

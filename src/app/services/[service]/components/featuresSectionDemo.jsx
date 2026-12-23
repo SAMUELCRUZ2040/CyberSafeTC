@@ -37,7 +37,7 @@ export function FeaturesSectionDemo({ idPage }) {
               </div>
 
               <p className="text-sm text-gray-400 mb-8 leading-relaxed italic">
-                "Full synchronization with next-generation network protocols for a seamless digital experience."
+                &quot;Full synchronization with next-generation network protocols for a seamless digital experience.&quot;
               </p>
 
               {/* Specs with Icons */}

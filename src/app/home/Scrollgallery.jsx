@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useEffect, useState } from "react";
+import { useRef, useSyncExternalStore } from "react";
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
 
 // --- Configuración de Contenido (Sin repeticiones) ---
@@ -27,14 +27,33 @@ const ALL_IMAGES = [...LAYER_1, ...LAYER_2];
 
 const CENTER_VIDEO = "/media/slideCarousel4.mp4";
 
+// Cada imagen del grid vive en su propio componente para poder llamar los hooks
+// (useTransform) por elemento, en lugar de dentro de un callback (.map).
+function GalleryImage({ src, index, scrollYProgress }) {
+  // Reducimos el movimiento en móvil para que no se pierdan las fotos
+  const y = useTransform(scrollYProgress, [0, 1], [0, index % 2 === 0 ? -80 : 80]);
+  const opacity = useTransform(scrollYProgress, [0, 0.2], [0, 0.3]);
+
+  return (
+    <motion.div
+      style={{ y, opacity }}
+      className="aspect-[3/4] rounded-xl overflow-hidden border border-white/5 bg-white/5"
+    >
+      <img src={src} className="w-full h-full object-cover grayscale" alt="" />
+    </motion.div>
+  );
+}
+
 export default function ScrollGallery() {
   const sectionRef = useRef(null);
   const containerRef = useRef(null);
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    setReady(true);
-  }, []);
+  // Indicador de hidratación: false en servidor y primer render, true tras montar.
+  // Equivale al patrón useState(false)+useEffect(setReady(true)) pero sin setState en efecto.
+  const ready = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -74,17 +93,7 @@ export default function ScrollGallery() {
           {/* GRID DE FONDO (12 imágenes únicas en 6 columnas x 2 filas) */}
           <div className="absolute inset-0 z-10 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 md:gap-6 p-4 md:p-10">
             {ALL_IMAGES.map((src, i) => (
-              <motion.div
-                key={i}
-                style={{ 
-                  // Reducimos el movimiento en móvil para que no se pierdan las fotos
-                  y: useTransform(scrollYProgress, [0, 1], [0, i % 2 === 0 ? -80 : 80]),
-                  opacity: useTransform(scrollYProgress, [0, 0.2], [0, 0.3])
-                }}
-                className="aspect-[3/4] rounded-xl overflow-hidden border border-white/5 bg-white/5"
-              >
-                <img src={src} className="w-full h-full object-cover grayscale" alt="" />
-              </motion.div>
+              <GalleryImage key={i} src={src} index={i} scrollYProgress={scrollYProgress} />
             ))}
           </div>
 

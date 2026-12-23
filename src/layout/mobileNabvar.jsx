@@ -27,9 +27,10 @@ export default function MobileNabvar({ onOpenContact }) {
         return () => { document.body.style.overflow = 'unset'; };
     }, [isOpen]);
 
-    useEffect(() => {
-        if (width > 1024) setIsOpen(false);
-    }, [width]);
+    // Cierra el menú al pasar a viewport de escritorio (ajuste en render, no en efecto)
+    if (width > 1024 && isOpen) {
+        setIsOpen(false);
+    }
 
     // Variantes de animación
     const containerVariants = {

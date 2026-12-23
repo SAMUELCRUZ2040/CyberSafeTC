@@ -110,7 +110,7 @@ export default function ScrollPathAnimation() {
           {/* INTRODUCTORY PARAGRAPH (ENGLISH) */}
           <div className="max-w-3xl mx-auto mt-10 px-4 text-left border-l-2 border-white/10 pl-6">
             <p className="text-xs md:text-sm font-mono text-white/50 tracking-wide leading-relaxed">
-              <span className="text-white/80 font-bold block mb-2">// ARCHIVE SYSTEM INITIALIZED</span>
+              <span className="text-white/80 font-bold block mb-2">{"// ARCHIVE SYSTEM INITIALIZED"}</span>
               <span className="text-white/70 block mb-4">DIGITAL ARCHITECTURE DEPLOYMENT</span>
               Welcome to the core of <span className="text-white">Cyber Archive</span>. This section represents the algorithmic trace of our next-generation web infrastructure. As you scroll, the central node will navigate through the fundamental pillars that sustain our ecosystem: from frontend mastery to optimized cloud deployments. Each anchor point reveals a critical layer of our engineering. Prepare to explore the anatomy of a robust, scalable system designed for digital evolution.
               <span className="text-white/80 font-bold block mt-4">[STATUS: MONITORING_USER_TRAJECTORY]</span>

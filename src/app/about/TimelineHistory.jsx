@@ -104,7 +104,7 @@ const TimelineItem = ({ item, isLast }) => {
               System_Verified
             </div>
             <div className="px-3 py-1 border border-white/10 rounded-full text-[10px] font-mono uppercase text-white/40">
-              {item.year} // LOG
+              {item.year} {"// LOG"}
             </div>
           </div>
         </motion.div>
